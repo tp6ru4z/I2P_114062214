@@ -1,0 +1,40 @@
+{
+    "items": [
+      {
+        "name": "Heal Potion",
+        "sprite_path": "ingame_ui/potion.png",
+        "price": 10,
+        "description": "Restores 50 HP"
+      },
+      {
+        "name": "Strength Potion",
+        "sprite_path": "ingame_ui/potion.png",
+        "price": 20,
+        "description": "Increases Attack Power"
+      },
+      {
+        "name": "Defense Potion",
+        "sprite_path": "ingame_ui/potion.png",
+        "price": 20,
+        "description": "Reduces incoming damage"
+      },
+      {
+        "name": "Coins",
+        "sprite_path": "ingame_ui/coin.png",
+        "price": 1,
+        "description": "Currency"
+      },
+      {
+        "name": "Pokeball",
+        "sprite_path": "ingame_ui/ball.png",
+        "price": 15,
+        "description": "Catch wild Pokemon"
+      },
+      {
+        "name": "Flute",
+        "sprite_path": "ingame_ui/flute.png",
+        "price": 1000,
+        "description": "Wake up sleeping Pokemon"
+      }
+    ]
+}

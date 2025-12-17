@@ -1,0 +1,198 @@
+{
+  "map": [
+    {
+      "path": "map.tmx",
+      "teleport": [
+        {
+          "x": 24,
+          "y": 23,
+          "destination": "gym.tmx"
+        },
+        {
+          "x": 54,
+          "y": 14,
+          "destination": "classroom.tmx"
+        }
+      ],
+      "player": {
+        "x": 16.0,
+        "y": 30.0
+      },
+      "snorlax":{
+          "x": 54.0,
+          "y": 14.0,
+          "sprite_path": "snorlax.png",
+          "activate":1
+      },
+      "enemy_trainers": [
+        {
+          "x": 24.0,
+          "y": 29.0,
+          "classification": "stationary",
+          "facing": "DOWN",
+          "max_tiles": 2
+        },
+        {
+          "x": 54.0,
+          "y": 16.0,
+          "classification": "stationary",
+          "facing": "UP",
+          "max_tiles": 2
+        },
+        {
+          "x": 20.0,
+          "y": 32.0,
+          "classification": "NPC",
+          "facing": "UP",
+          "max_tiles": 2
+        },
+        {
+          "x": 31.0,
+          "y": 31.0,
+          "classification": "stationary",
+          "facing": "UP",
+          "max_tiles": 2
+        }
+      ]
+    },
+    {
+      "path": "gym.tmx",
+      "teleport": [
+        {
+          "x": 11,
+          "y": 14,
+          "destination": "map.tmx"
+        },
+        {
+          "x": 12,
+          "y": 14,
+          "destination": "map.tmx"
+        },
+        {
+          "x": 13,
+          "y": 14,
+          "destination": "map.tmx"
+        }
+      ],
+      "player": {
+        "x": 12.0,
+        "y": 12.0
+      },
+      "enemy_trainers": []
+    },
+    {
+      "path": "classroom.tmx",
+      "teleport": [
+        {
+          "x": 1,
+          "y": 18,
+          "destination": "map.tmx"
+        },
+        {
+          "x": 2,
+          "y": 18,
+          "destination": "map.tmx"
+        },
+        {
+          "x": 3,
+          "y": 18,
+          "destination": "map.tmx"
+        }
+      ],
+      "player": {
+        "x": 2.0,
+        "y": 18.0
+      },
+      "enemy_trainers": []
+    }
+  ],
+  "current_map": "map.tmx",
+  "player": {
+    "x": 19.31077762343239,
+    "y": 30.4999222355436
+  },
+  "bag": {
+    "monsters": [
+      {
+        "name": "Drigon rabbit",
+        "level": 4,
+        "hp": 181,
+        "max_hp": 181,
+        "exp": 0,
+        "next_level_exp": 400
+      },
+      {
+        "name": "Mask rabbit",
+        "level": 3,
+        "hp": 95,
+        "max_hp": 95,
+        "exp": 0,
+        "next_level_exp": 300
+      },
+      {
+        "name": "Do",
+        "level": 2,
+        "hp": 61,
+        "max_hp": 61,
+        "exp": 0,
+        "next_level_exp": 200
+      },
+      {
+        "name": "Bird",
+        "level": 1,
+        "hp": 60,
+        "max_hp": 60,
+        "exp": 0,
+        "next_level_exp": 100
+      },
+      {
+        "name": "Slim cat",
+        "level": 1,
+        "hp": 90,
+        "max_hp": 90,
+        "exp": 0,
+        "next_level_exp": 100
+      },
+      {
+        "name": "Mini",
+        "level": 2,
+        "hp": 70,
+        "max_hp": 70,
+        "exp": 0,
+        "next_level_exp": 200
+      },
+      {
+        "name": "Fat cat",
+        "level": 5,
+        "hp": 212,
+        "max_hp": 212,
+        "exp": 0,
+        "next_level_exp": 500
+      }
+    ],
+    "items": [
+      {
+        "name": "Coins",
+        "count": 2827,
+        "sprite_path": "ingame_ui/coin.png"
+      },
+      {
+        "name": "Pokeball",
+        "count": 9,
+        "sprite_path": "ingame_ui/ball.png"
+      },
+      {
+        "name": "Heal Potion",
+        "count": 1
+      },
+      {
+        "name": "Strength Potion",
+        "count": 1
+      },
+      {
+        "name": "Defense Potion",
+        "count": 1
+      }
+    ]
+  }
+}
