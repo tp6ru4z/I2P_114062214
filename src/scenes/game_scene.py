@@ -37,14 +37,24 @@ class GameScene(Scene):
 
     def __init__(self):
         super().__init__()
-        # Game Manager
-        manager = GameManager.load("saves/game0.json")
-        if manager is None:
-            Logger.error("Failed to load game manager")
-            exit(1)
-        self.game_manager = manager
-        scene_manager.game_manager = self.game_manager
         
+        # --- [核心修復] ---
+        # 檢查 scene_manager 是否已經持有 game_manager
+        if hasattr(scene_manager, 'game_manager') and scene_manager.game_manager is not None:
+            # 如果有，就直接用現有的 (保留記憶體中的變更，如剛買的道具)
+            self.game_manager = scene_manager.game_manager
+            print("Loaded GameManager from memory (Synced).")
+        else:
+            # 如果沒有 (第一次啟動)，才從 JSON 讀取
+            manager = GameManager.load("saves/game0.json")
+            if manager is None:
+                Logger.error("Failed to load game manager")
+                exit(1)
+            self.game_manager = manager
+            scene_manager.game_manager = self.game_manager
+            print("Loaded GameManager from JSON (Fresh start).")
+        # ------------------
+
         # Online Manager
         if GameSettings.IS_ONLINE:
             self.online_manager = OnlineManager()
