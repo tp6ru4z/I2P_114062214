@@ -28,7 +28,7 @@ class Map:
     # Rendering Properties
     _surface: pg.Surface
     _collision_map: list[pg.Rect]
-    
+    _boss_triggers: list[pg.Rect]
     # [新增] 用來存卡比獸物件
     snorlax: SnorlaxEntity | None = None 
 
@@ -50,7 +50,7 @@ class Map:
         self._bush_pokemon_map = self._create_pokemon_bush_map()
         
         self._quiz_triggers = self._create_quiz_triggers()
-
+        self._boss_triggers = self._create_boss_triggers()
         # [新增] 初始化卡比獸
         if snorlax_data:
             self.snorlax = SnorlaxEntity(snorlax_data)
@@ -74,6 +74,26 @@ class Map:
             # 也可以畫出卡比獸的碰撞框方便除錯
             if self.snorlax and self.snorlax.activate == 1:
                  pg.draw.rect(screen, (0, 0, 255), camera.transform_rect(self.snorlax.rect), 1)
+
+    def _create_boss_triggers(self) -> list[pg.Rect]:
+        triggers = []
+        for group in self.tmxdata.objectgroups:
+            if "boss" in group.name.lower(): # 只要圖層名字有 boss 就抓
+                for obj in group:
+                    # 座標轉換 (依照你的 Tiled 設定調整)
+                    scale_x = GameSettings.TILE_SIZE / self.tmxdata.tilewidth
+                    scale_y = GameSettings.TILE_SIZE / self.tmxdata.tileheight
+                    
+                    rect = pg.Rect(obj.x * scale_x, obj.y * scale_y, 
+                                   obj.width * scale_x, obj.height * scale_y)
+                    triggers.append(rect)
+        return triggers
+
+    def check_boss_trigger(self, player_rect: pg.Rect) -> bool:
+        for rect in self._boss_triggers:
+            if player_rect.colliderect(rect):
+                return True
+        return False
 
     def _create_quiz_triggers(self) -> list[dict]:
         triggers = []

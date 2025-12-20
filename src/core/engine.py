@@ -8,6 +8,7 @@ from src.scenes.game_scene import GameScene
 from src.scenes.setting_scene import SettingScene
 from src.scenes.battle_scene import BattleScene
 from src.scenes.wild_scene import WildScene
+from src.scenes.boss_scene import BossScene
 class Engine:
 
     screen: pg.Surface              # Screen Display of the Game
@@ -29,6 +30,7 @@ class Engine:
         scene_manager.register_scene("game", GameScene())
         scene_manager.register_scene("battle",BattleScene())
         scene_manager.register_scene('wild_pokemon',WildScene())
+        scene_manager.register_scene("boss", BossScene())
         '''
         [TODO HACKATHON 5]
         Register the setting scene here

@@ -290,10 +290,19 @@ class GameScene(Scene):
         elif self.overlay_navigate.is_open: self.overlay_navigate.update(dt); 
         
         if not (self.setting_is_open or self.bag_is_open or self.shop_is_open or self.overlay_navigate.is_open):
+            
+            # 1. 檢查 TA Quiz (原本的邏輯)
             trigger = self.game_manager.current_map.check_quiz_trigger(self.game_manager.player.animation.rect)
             if trigger:
                 self.ta_event_active = True
                 self.overlay_ta.start_event(trigger)
+
+            # 2. [新增] 檢查 Boss 觸發
+            if self.game_manager.current_map.check_boss_trigger(self.game_manager.player.animation.rect):
+                print("BOSS ENCOUNTERED!")
+                # 切換到 boss 場景
+                scene_manager.change_scene("boss")
+                return
 
         if input_manager.key_down(pg.K_ESCAPE):
             if self.setting_is_open: self.toggle_setting()

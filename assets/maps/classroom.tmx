@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="13" nextobjectid="7">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="14" nextobjectid="9">
  <tileset firstgid="1" source="Full.tsx"/>
  <tileset firstgid="122" source="Objects.tsx"/>
  <tileset firstgid="266" source="tileset.tsx"/>
+ <tileset firstgid="1566" source="bai.tsx"/>
  <layer id="1" name="floor" width="30" height="20">
   <data encoding="csv">
 35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,
@@ -154,7 +155,7 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,258,258,258,258,258,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,259,0,0,258,237,237,237,258,0,259,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,258,236,162,237,258,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,258,236,1566,237,258,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,258,236,237,237,258,0,259,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,259,0,0,0,258,258,258,258,258,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -227,5 +228,9 @@
   <object id="4" x="224.545" y="46.7273" width="78.3636" height="17.6364"/>
   <object id="5" x="288" y="48.9091" width="15.8182" height="79.4545"/>
   <object id="6" x="226.182" y="112.182" width="78" height="16"/>
+ </objectgroup>
+ <objectgroup id="13" name="Boss">
+  <object id="7" x="259.818" y="85.8182" width="10.7273" height="10.9091"/>
+  <object id="8" x="255.636" y="80.5455" width="15.4545" height="16"/>
  </objectgroup>
 </map>
