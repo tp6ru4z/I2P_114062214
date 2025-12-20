@@ -35,13 +35,24 @@ class Overlay_setting:
         self.cross_button=Button("UI/button_x.png","UI/button_x_hover.png",1000,100,40,40,toggle)
         self.save_button=Button('UI/button_save.png',"UI/button_save_hover.png",300,500,100,100,lambda :game_scene.game_manager.save('saves/game0.json'))
         self.load_button=Button("UI/button_load.png","UI/button_load_hover.png",410,500,100,100,lambda :self.load(game_scene))
-    def load(self,game_scene):
-        new_manager=GameManager.load('saves/game0.json')
+    def load(self,gamescene):
+        print("Loading Save File...")
+        new_manager = GameManager.load('saves/game0.json')
+        
         if new_manager:
-            game_scene.game_manager=new_manager
-            scene_manager=new_manager
-        else :
-            pass
+            # 1. [關鍵] 更新全域變數 (這才是真正的同步)
+            scene_manager.game_manager = new_manager
+            gamescene.game_manager=new_manager
+            # 2. [關鍵] 強制重啟 GameScene
+            # 這會做幾件事：
+            # A. 銷毀當前的 GameScene
+            # B. 建立新的 GameScene (這時會讀到上面的 new_manager)
+            # C. 因為 new_manager 裡的 player 座標是讀檔來的，所以玩家會「瞬間傳送」回存檔點
+            scene_manager.change_scene("game") 
+            
+            print("Game Reloaded and Synced!")
+        else:
+            print("Failed to load save file.")
     def switch(self):
         #print("SWITCH")
         if self.is_mute:

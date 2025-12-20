@@ -10,6 +10,8 @@ from src.overlay import Overlay_setting, Overlay_bag, Overlay_shop
 from src.scenes.battle_transiton import BattleTransition
 from src.entities.enemy_trainer import EnemyTrainerClassification
 from src.utils import Direction
+from src.overlay.overlay_ta import Overlay_TA
+
 
 # 嘗試引入 Minimap
 try:
@@ -61,6 +63,12 @@ class GameScene(Scene):
         else:
             self.online_manager = None
         self.online_players = {}
+        self.overlay_ta = Overlay_TA(
+            self, 
+            callback_pass=self._on_ta_pass, 
+            callback_fail=self._on_ta_fail
+        )
+        self.ta_event_active = False
         
         # UI Buttons
         px, py = GameSettings.SCREEN_WIDTH * 11 // 12, GameSettings.SCREEN_HEIGHT // 25
@@ -110,6 +118,36 @@ class GameScene(Scene):
         self.dialogue_text = None  # 當前顯示的文字，None 代表沒對話
         self.dialogue_callback = None # 對話結束後要執行的函式
 
+    def _on_ta_pass(self, trigger_ref):
+        self.ta_event_active = False
+        
+        # 1. 移除地圖上的判定框
+        self.game_manager.current_map.disable_trigger(trigger_ref)
+        
+        # 2. 給錢 100,000
+        coins_found = False
+        for item in self.game_manager.bag._items_data:
+            if item["name"] == "Coins":
+                item["count"] += 100000
+                coins_found = True
+                break
+        if not coins_found:
+            self.game_manager.bag._items_data.append(
+                {"name": "Coins", "sprite_path": "ingame_ui/coin.png", "price": 1, "count": 100000}
+            )
+            
+        self.show_dialogue("TA: 'Fine, you passed.' (Received $100,000)")
+
+    # [Callback] 答錯/作弊：傳送出去
+    def _on_ta_fail(self):
+        self.ta_event_active = False
+        # 設定傳送點 (例如教室門口或垃圾場)
+        # 這裡假設傳送到地圖座標 (5, 5)
+        target_x = 2 * GameSettings.TILE_SIZE
+        target_y = 18 * GameSettings.TILE_SIZE
+        self.game_manager.player.position=Position(target_x, target_y)
+        self.game_manager.player.animation.update_pos(self.game_manager.player.position)
+        self.show_dialogue("You were kicked out of the classroom!")
     # --- Dialogue System ---
     def show_dialogue(self, text, callback=None):
         """顯示對話框，暫停其他操作"""
@@ -242,13 +280,21 @@ class GameScene(Scene):
             if self.chat_overlay.is_open: return
 
         if self.transition: self.transition.update(dt); return 
-        
+        if self.ta_event_active:
+            self.overlay_ta.update(dt)
+            return
         # 3. UI 狀態
         if self.setting_is_open: self.overlay_setting.update(dt); 
         elif self.bag_is_open: self.overlay_bag.update(dt); 
         elif self.shop_is_open: self.overlay_shop.update(dt); 
         elif self.overlay_navigate.is_open: self.overlay_navigate.update(dt); 
         
+        if not (self.setting_is_open or self.bag_is_open or self.shop_is_open or self.overlay_navigate.is_open):
+            trigger = self.game_manager.current_map.check_quiz_trigger(self.game_manager.player.animation.rect)
+            if trigger:
+                self.ta_event_active = True
+                self.overlay_ta.start_event(trigger)
+
         if input_manager.key_down(pg.K_ESCAPE):
             if self.setting_is_open: self.toggle_setting()
             elif self.bag_is_open: self.toggle_bag()
@@ -306,6 +352,7 @@ class GameScene(Scene):
         for _, op in self.online_players.items(): op.draw(screen, camera)
         if self.game_manager.player: self.minimap.draw(screen, self.game_manager.player, camera)
 
+        
         # Draw UI
         self.setting_button.draw(screen); self.bag_button.draw(screen); self.navigate_button.draw(screen)
         
@@ -314,6 +361,9 @@ class GameScene(Scene):
         elif self.shop_is_open: self.overlay_shop.draw(screen)
         elif self.overlay_navigate.is_open: self.overlay_navigate.draw(screen)
         if self.chat_overlay: self.chat_overlay.draw(screen)
+
+        if self.ta_event_active:
+            self.overlay_ta.draw(screen)
 
         # [新增] 繪製對話框 (最上層)
         if self.dialogue_text:

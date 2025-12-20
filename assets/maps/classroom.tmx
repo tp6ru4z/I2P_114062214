@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="11" nextobjectid="1">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="13" nextobjectid="7">
  <tileset firstgid="1" source="Full.tsx"/>
  <tileset firstgid="122" source="Objects.tsx"/>
  <tileset firstgid="266" source="tileset.tsx"/>
@@ -219,4 +219,13 @@
 1481,1428,1428,1428,1481,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429,1429
 </data>
  </layer>
+ <objectgroup id="12" name="Quiz">
+  <properties>
+   <property name="qid" type="int" value="1"/>
+  </properties>
+  <object id="3" x="225.273" y="47.8182" width="14.3636" height="80.3636"/>
+  <object id="4" x="224.545" y="46.7273" width="78.3636" height="17.6364"/>
+  <object id="5" x="288" y="48.9091" width="15.8182" height="79.4545"/>
+  <object id="6" x="226.182" y="112.182" width="78" height="16"/>
+ </objectgroup>
 </map>

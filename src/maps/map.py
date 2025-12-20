@@ -49,6 +49,8 @@ class Map:
         self._collision_map = self._create_collision_map()
         self._bush_pokemon_map = self._create_pokemon_bush_map()
         
+        self._quiz_triggers = self._create_quiz_triggers()
+
         # [新增] 初始化卡比獸
         if snorlax_data:
             self.snorlax = SnorlaxEntity(snorlax_data)
@@ -72,6 +74,42 @@ class Map:
             # 也可以畫出卡比獸的碰撞框方便除錯
             if self.snorlax and self.snorlax.activate == 1:
                  pg.draw.rect(screen, (0, 0, 255), camera.transform_rect(self.snorlax.rect), 1)
+
+    def _create_quiz_triggers(self) -> list[dict]:
+        triggers = []
+        # 遍歷 Tiled 的所有 Object Group
+        for group in self.tmxdata.objectgroups:
+            if "quiz" in group.name.lower(): # 在 Tiled 裡把圖層命名為 "Quiz"
+                for obj in group:
+                    # 讀取矩形位置與大小
+                    rect = pg.Rect(obj.x * GameSettings.TILE_SIZE / self.tmxdata.tilewidth, 
+                                   obj.y * GameSettings.TILE_SIZE / self.tmxdata.tileheight, 
+                                   obj.width * GameSettings.TILE_SIZE / self.tmxdata.tilewidth, 
+                                   obj.height * GameSettings.TILE_SIZE / self.tmxdata.tileheight)
+                    
+                    # 讀取自定義屬性 qid (如果沒設就預設 1)
+                    qid = obj.properties.get("qid", 1)
+                    
+                    triggers.append({
+                        "rect": rect,
+                        "qid": qid,
+                        "active": True # 標記是否還存在 (答對後會變成 False)
+                    })
+        return triggers
+
+    def check_quiz_trigger(self, player_rect: pg.Rect) -> dict | None:
+        for trigger in self._quiz_triggers:
+            if trigger["active"] and player_rect.colliderect(trigger["rect"]):
+                return trigger
+        return None
+
+    def disable_trigger(self, trigger_ref):
+        target_qid = trigger_ref.get('qid')
+        
+        # 遍歷整個清單，把所有 ID 一樣的都關掉
+        for trigger in self._quiz_triggers:
+            if trigger.get('qid') == target_qid:
+                trigger["active"] = False
 
     def check_bush(self, rect: pg.Rect) -> bool:
         return any(rect.colliderect(r) for r in self._bush_pokemon_map)
