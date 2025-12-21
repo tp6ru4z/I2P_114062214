@@ -11,7 +11,7 @@ from src.scenes.battle_transiton import BattleTransition
 from src.entities.enemy_trainer import EnemyTrainerClassification
 from src.utils import Direction
 from src.overlay.overlay_ta import Overlay_TA
-
+from src.entities.online_player import OnlinePlayer
 
 # 嘗試引入 Minimap
 try:
@@ -303,6 +303,7 @@ class GameScene(Scene):
                 # 切換到 boss 場景
                 scene_manager.change_scene("boss")
                 return
+            
 
         if input_manager.key_down(pg.K_ESCAPE):
             if self.setting_is_open: self.toggle_setting()
@@ -340,7 +341,40 @@ class GameScene(Scene):
             
             if self.game_manager.player and self.online_manager:
                 self.online_manager.update(self.game_manager.player.position.x, self.game_manager.player.position.y, self.game_manager.current_map.path_name, self.dir2str(self.game_manager.player.direction), True)
+                others_data = self.online_manager.get_list_players()
+                current_server_ids = set()
 
+                for p_data in others_data:
+                    pid = p_data['id']
+                    current_server_ids.add(pid)
+
+                    # 判斷是否在同一張地圖，如果在不同地圖就不顯示
+                    if p_data.get('map') != self.game_manager.current_map.path_name:
+                        if pid in self.online_players:
+                            del self.online_players[pid]
+                        continue
+
+                    # 如果是新玩家，建立 OnlinePlayer 物件
+                    if pid not in self.online_players:
+                        new_player = OnlinePlayer(p_data['x'], p_data['y'], self.game_manager)
+                        self.online_players[pid] = new_player
+
+                    # 更新該玩家的位置與動畫
+                    self.online_players[pid].update_from_server(
+                        p_data['x'],
+                        p_data['y'],
+                        p_data.get('dir', 'down'),
+                        p_data.get('moving', False),
+                        dt
+                    )
+                    # 更新氣泡文字計時器
+                    self.online_players[pid].update(dt)
+
+                # 3. [新增] 移除已經離線或不在列表中的玩家
+                # (這能解決玩家斷線後殘影還留著的問題)
+                for pid in list(self.online_players.keys()):
+                    if pid not in current_server_ids:
+                        del self.online_players[pid]
     def draw(self, screen: pg.Surface):      
         if self.transition: self.transition.draw(screen); return  
         

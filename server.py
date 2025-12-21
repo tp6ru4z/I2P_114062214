@@ -179,7 +179,7 @@ async def handle_client(websocket: Any):
     finally:
         # Unregister player on disconnect
         if player_id >= 0:
-            PLAYER_HANDLER.unregister(player_id)
+            PLAYER_HANDLER.register(player_id)
         async with CLIENTS_LOCK:
             CONNECTED_CLIENTS.discard(websocket)
 
